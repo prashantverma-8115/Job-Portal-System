@@ -1,4 +1,3 @@
-
 import os
 from pathlib import Path
 
@@ -6,11 +5,9 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Load database settings from .env file
 load_dotenv(BASE_DIR / ".env")
 
 
-# Security settings
 SECRET_KEY = os.getenv(
     "DJANGO_SECRET_KEY",
     "django-insecure-local-development-key-change-before-production"
@@ -21,7 +18,6 @@ DEBUG = True
 ALLOWED_HOSTS = []
 
 
-# Application definition
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -62,7 +58,6 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 
 
-# MySQL database configuration
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
@@ -75,7 +70,6 @@ DATABASES = {
 }
 
 
-# Password validation
 AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": (
@@ -104,7 +98,6 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-# Language and time settings
 LANGUAGE_CODE = "en-us"
 
 TIME_ZONE = "Asia/Kolkata"
@@ -114,9 +107,7 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files
 STATIC_URL = "static/"
 
 
-# Default primary key
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
