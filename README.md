@@ -104,9 +104,5 @@ http://127.0.0.1:8000/
 ## What I Learned
 
 Through this project, I gained practical experience in Django development, MySQL database connectivity, user authentication, database relationships, job management and application status tracking.
-
-## Author
-
 **Prashant Verma**
-
 GitHub: [prashantverma-8115](https://github.com/prashantverma-8115)
