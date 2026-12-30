@@ -1,65 +1,65 @@
 # Job Portal System
 
-Job Portal System is a web-based application developed using Python, Django and MySQL. It provides a platform where candidates can search and apply for jobs, while recruiters can post jobs and manage applications.
+A web-based Job Portal System developed using Python and Django. This platform connects job seekers with recruiters and makes the job application process easier.
 
-I developed this project to practice Django web development, database management and user authentication.
+## Project Overview
+
+The Job Portal System allows candidates to search and apply for jobs, while recruiters can post job openings, manage applications, and update application statuses.
 
 ## Features
 
-### Candidate
+### Candidate Features
+- User Registration and Login
+- Browse Available Jobs
+- Search Jobs
+- View Job Details
+- Apply for Jobs
+- Track Application Status
+- View My Applications
 
-- Register and login as a candidate.
-- Browse available job listings.
-- Search jobs by title, company or location.
-- Filter jobs by job type.
-- View job details.
-- Apply for jobs.
-- View applied jobs and application status.
-
-### Recruiter
-
-- Register and login as a recruiter.
-- Post new job openings.
-- View posted jobs in the recruiter dashboard.
-- View applications received for their jobs.
-- Update application status (Pending, Accepted, Rejected).
+### Recruiter Features
+- Recruiter Registration and Login
+- Recruiter Dashboard
+- Post New Jobs
+- Manage Posted Jobs
+- View Candidate Applications
+- Update Application Status (Pending, Accepted, Rejected)
 
 ## Technologies Used
 
-- **Python:** Backend programming.
-- **Django:** Web framework for application logic and backend development.
-- **MySQL:** Database for storing users, jobs and applications.
-- **PyMySQL:** MySQL database connectivity.
-- **HTML5 & CSS3:** Frontend structure and styling.
-- **Bootstrap 5:** Responsive user interface.
-- **Git & GitHub:** Version control.
+- **Backend:** Python, Django
+- **Frontend:** HTML, CSS, Bootstrap
+- **Database:** MySQL
+- **Tools:** VS Code, Git, GitHub
 
-## Django Concepts Used
+## Project Structure
 
-- MVT Architecture (Model, View, Template).
-- Django Models and ORM.
-- ModelForms and Form Validation.
-- User Authentication (Login and Logout).
-- Role-based access for Candidates and Recruiters.
-- ForeignKey and OneToOne relationships.
-- CRUD operations.
-- URL Routing and Django Templates.
-- Django Messages Framework.
-- Database Migrations.
+```text
+Job-Portal-System/
+│
+├── config/
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+│
+├── jobs/
+│   ├── migrations/
+│   ├── templates/
+│   │   └── jobs/
+│   ├── admin.py
+│   ├── forms.py
+│   ├── models.py
+│   ├── urls.py
+│   └── views.py
+│
+├── manage.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
-## Database
-
-MySQL is used to store application data.
-
-The project contains three main models:
-
-- **Job:** Stores job title, company, location, salary, description and requirements.
-- **UserProfile:** Stores user roles (Candidate and Recruiter).
-- **JobApplication:** Stores job applications, application date and status.
-
-Django ORM is used to interact with the database and manage relationships between users, jobs and applications.
-
-## How to Run
+## Installation and Setup
 
 ### 1. Clone the Repository
 
@@ -68,41 +68,65 @@ git clone https://github.com/prashantverma-8115/Job-Portal-System.git
 cd Job-Portal-System
 ```
 
-### 2. Create and Activate Virtual Environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv venv
-venv\Scripts\activate
 ```
 
-### 3. Install Required Packages
+### 3. Activate Virtual Environment
+
+Windows PowerShell:
+
+```powershell
+venv\Scripts\Activate
+```
+
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Configure your MySQL database credentials in the `.env` file before running the project.
+### 5. Configure Environment Variables
 
-### 4. Run Database Migrations
+Create a `.env` file in the project root directory and configure your Django secret key and MySQL database credentials.
+
+Do not upload the `.env` file to GitHub.
+
+### 6. Run Database Migrations
 
 ```bash
+python manage.py makemigrations
 python manage.py migrate
 ```
 
-### 5. Start the Development Server
+### 7. Start the Development Server
 
 ```bash
 python manage.py runserver
 ```
 
-Open the following URL in your browser:
+Open your browser:
 
-```text
-http://127.0.0.1:8000/
-```
+`http://127.0.0.1:8000/`
 
-## What I Learned
+## Database
 
-Through this project, I gained practical experience in Django development, MySQL database connectivity, user authentication, database relationships, job management and application status tracking.
+This project uses MySQL as its database. Django ORM is used to interact with the database and manage application data.
+
+## Learning Outcomes
+
+Through this project, I practiced:
+
+- Django MVT Architecture
+- Python Programming
+- Django Models, Views and Templates
+- CRUD Operations
+- User Authentication
+- Role-Based Access
+- MySQL Database Integration
+- Git and GitHub
+
 **Prashant Verma**
 GitHub: [prashantverma-8115](https://github.com/prashantverma-8115)
