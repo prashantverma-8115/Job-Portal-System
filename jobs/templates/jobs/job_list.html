@@ -1,21 +1,205 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Job Portal</title>
+    <title>Job Portal | Find Your Dream Job</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f5f8fc;
+            color: #172b4d;
+        }
+
+        .navbar {
+            background: #ffffff;
+            padding: 17px 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .navbar-brand {
+            color: #1455c0 !important;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .nav-link {
+            color: #40516c !important;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: #1455c0 !important;
+        }
+
+        .btn-main {
+            background: #1455c0;
+            color: white;
+            border: none;
+            padding: 11px 23px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .btn-main:hover {
+            background: #0d4098;
+            color: white;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #123d83, #1765d1);
+            color: white;
+            padding: 75px 20px 90px;
+            border-radius: 0 0 35px 35px;
+        }
+
+        .hero h1 {
+            font-size: 43px;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        .hero p {
+            color: #dceaff;
+            font-size: 16px;
+        }
+
+        .search-box {
+            background: white;
+            padding: 15px;
+            border-radius: 13px;
+            margin-top: 35px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .form-control, .form-select {
+            min-height: 48px;
+            border: 1px solid #e0e7f0;
+            border-radius: 8px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #1765d1;
+            box-shadow: 0 0 0 3px rgba(23,101,209,0.1);
+        }
+
+        .section-heading {
+            font-size: 27px;
+            font-weight: 800;
+            color: #172b4d;
+        }
+
+        .job-card {
+            background: white;
+            border: 1px solid #e9eef5;
+            border-radius: 13px;
+            transition: 0.25s;
+            height: 100%;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(22,62,120,0.09);
+            border-color: #cbdcf7;
+        }
+
+        .company-icon {
+            width: 48px;
+            height: 48px;
+            background: #eaf2ff;
+            color: #1455c0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .job-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #172b4d;
+        }
+
+        .company-name {
+            color: #1455c0;
+            font-weight: 600;
+        }
+
+        .job-info {
+            color: #68778d;
+            font-size: 14px;
+        }
+
+        .job-badge {
+            background: #edf4ff;
+            color: #1455c0;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .salary {
+            color: #16834a;
+            font-weight: 700;
+        }
+
+        .view-btn {
+            border: 1px solid #1455c0;
+            color: #1455c0;
+            padding: 9px 17px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .view-btn:hover {
+            background: #1455c0;
+            color: white;
+        }
+
+        .footer {
+            background: #102b55;
+            color: #dce7f7;
+            padding: 25px 0;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 55px 15px 70px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .section-heading {
+                font-size: 23px;
+            }
+        }
+    </style>
 </head>
 
-<body class="bg-light">
+<body>
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+<nav class="navbar navbar-expand-lg sticky-top">
     <div class="container">
 
         <a class="navbar-brand" href="{% url 'job_list' %}">
-            Job Portal
+            JobPortal.
         </a>
 
         <button class="navbar-toggler" type="button"
@@ -28,6 +212,7 @@
         </button>
 
         <div class="collapse navbar-collapse" id="navbarMenu">
+
             <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
 
                 <li class="nav-item">
@@ -40,37 +225,31 @@
 
                     {% if user.userprofile.role == 'candidate' %}
                         <li class="nav-item">
-                            <a class="nav-link"
-                               href="{% url 'my_applications' %}">
+                            <a class="nav-link" href="{% url 'my_applications' %}">
                                 My Applications
                             </a>
                         </li>
 
                     {% elif user.userprofile.role == 'recruiter' %}
                         <li class="nav-item">
-                            <a class="nav-link"
-                               href="{% url 'recruiter_dashboard' %}">
+                            <a class="nav-link" href="{% url 'recruiter_dashboard' %}">
                                 Recruiter Dashboard
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link"
-                               href="{% url 'recruiter_applications' %}">
+                            <a class="nav-link" href="{% url 'recruiter_applications' %}">
                                 View Applicants
                             </a>
                         </li>
                     {% endif %}
 
                     <li class="nav-item">
-                        <span class="nav-link">
-                            Hi, {{ user.username }}
-                        </span>
+                        <span class="nav-link">Hi, {{ user.username }}</span>
                     </li>
 
                     <li class="nav-item">
-                        <a class="btn btn-light btn-sm"
-                           href="{% url 'logout' %}">
+                        <a class="btn btn-main btn-sm" href="{% url 'logout' %}">
                             Logout
                         </a>
                     </li>
@@ -84,8 +263,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="btn btn-light btn-sm"
-                           href="{% url 'register' %}">
+                        <a class="btn btn-main btn-sm" href="{% url 'register' %}">
                             Register
                         </a>
                     </li>
@@ -97,6 +275,63 @@
     </div>
 </nav>
 
+<section class="hero">
+    <div class="container text-center">
+
+        <h1>Find Your Dream Job Today</h1>
+
+        <p class="mt-3">
+            Discover opportunities and take the next step in your career.
+        </p>
+
+        <form method="GET" class="search-box">
+            <div class="row g-3">
+
+                <div class="col-lg-6">
+                    <input type="text"
+                           name="q"
+                           class="form-control"
+                           placeholder="Job title, company or location"
+                           value="{{ keyword }}">
+                </div>
+
+                <div class="col-lg-3">
+                    <select name="job_type" class="form-select">
+                        <option value="">All Job Types</option>
+
+                        <option value="Full Time"
+                            {% if selected_job_type == "Full Time" %}selected{% endif %}>
+                            Full Time
+                        </option>
+
+                        <option value="Part Time"
+                            {% if selected_job_type == "Part Time" %}selected{% endif %}>
+                            Part Time
+                        </option>
+
+                        <option value="Internship"
+                            {% if selected_job_type == "Internship" %}selected{% endif %}>
+                            Internship
+                        </option>
+
+                        <option value="Remote"
+                            {% if selected_job_type == "Remote" %}selected{% endif %}>
+                            Remote
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-lg-3">
+                    <button type="submit" class="btn btn-main w-100">
+                        Search Jobs
+                    </button>
+                </div>
+
+            </div>
+        </form>
+
+    </div>
+</section>
 
 <div class="container py-5">
 
@@ -111,110 +346,73 @@
         {% endfor %}
     {% endif %}
 
-    <h1 class="mb-2">Find Your Dream Job</h1>
-
-    <p class="text-muted mb-4">
-        Explore the latest job opportunities.
-    </p>
-
-
-    <form method="GET" class="row g-2 mb-4">
-
-        <div class="col-md-6">
-            <input
-                type="text"
-                name="q"
-                class="form-control"
-                placeholder="Search job, company, or location"
-                value="{{ keyword }}"
-            >
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="section-heading mb-1">Latest Job Openings</h2>
+            <p class="text-secondary mb-0">
+                Explore opportunities that match your skills.
+            </p>
         </div>
+    </div>
 
-        <div class="col-md-3">
-            <select name="job_type" class="form-select">
-                <option value="">All Job Types</option>
-
-                <option value="Full Time"
-                    {% if selected_job_type == "Full Time" %}selected{% endif %}>
-                    Full Time
-                </option>
-
-                <option value="Part Time"
-                    {% if selected_job_type == "Part Time" %}selected{% endif %}>
-                    Part Time
-                </option>
-
-                <option value="Internship"
-                    {% if selected_job_type == "Internship" %}selected{% endif %}>
-                    Internship
-                </option>
-
-                <option value="Remote"
-                    {% if selected_job_type == "Remote" %}selected{% endif %}>
-                    Remote
-                </option>
-            </select>
-        </div>
-
-        <div class="col-md-3">
-            <button type="submit" class="btn btn-primary w-100">
-                Search Jobs
-            </button>
-        </div>
-
-    </form>
-
-
-    <div class="row">
+    <div class="row g-4">
 
         {% for job in jobs %}
 
-            <div class="col-md-6 col-lg-4 mb-4">
+            <div class="col-md-6 col-lg-4">
 
-                <div class="card h-100 shadow-sm">
+                <div class="job-card p-4">
 
-                    <div class="card-body">
+                    <div class="d-flex align-items-center gap-3 mb-3">
 
-                        <h5 class="card-title">
-                            {{ job.title }}
-                        </h5>
+                        <div class="company-icon">
+                            {{ job.company|first|upper }}
+                        </div>
 
-                        <p class="text-primary mb-2">
-                            {{ job.company }}
-                        </p>
+                        <div>
+                            <h5 class="job-title mb-1">
+                                {{ job.title }}
+                            </h5>
 
-                        <p class="mb-1">
-                            <strong>Location:</strong>
-                            {{ job.location }}
-                        </p>
-
-                        <p class="mb-1">
-                            <strong>Job Type:</strong>
-                            {{ job.job_type }}
-                        </p>
-
-                        <p class="mb-3">
-                            <strong>Salary:</strong>
-                            {{ job.salary|default:"Not specified" }}
-                        </p>
-
-                        <p>
-                            {{ job.description|truncatewords:20 }}
-                        </p>
-
-                        <a href="{% url 'job_detail' job.id %}"
-                           class="btn btn-primary mt-2">
-                            View Details
-                        </a>
+                            <div class="company-name">
+                                {{ job.company }}
+                            </div>
+                        </div>
 
                     </div>
+
+                    <div class="job-info mb-2">
+                        Location: {{ job.location }}
+                    </div>
+
+                    <div class="mb-3">
+                        <span class="job-badge">
+                            {{ job.job_type }}
+                        </span>
+                    </div>
+
+                    <p class="salary mb-3">
+                        Salary: {{ job.salary|default:"Not specified" }}
+                    </p>
+
+                    <p class="text-secondary small">
+                        {{ job.description|truncatewords:20 }}
+                    </p>
+
+                    <hr>
+
+                    <a href="{% url 'job_detail' job.id %}" class="view-btn">
+                        View Details →
+                    </a>
+
                 </div>
+
             </div>
 
         {% empty %}
 
             <div class="col-12">
-                <div class="alert alert-info">
+                <div class="alert alert-info text-center py-4">
                     No active jobs available right now.
                     Please check again later.
                 </div>
@@ -225,6 +423,16 @@
     </div>
 
 </div>
+
+<footer class="footer">
+    <div class="container text-center">
+        <p class="mb-1 fw-bold">JobPortal.</p>
+        <small>Find opportunities. Build your future.</small>
+        <p class="mb-0 mt-2 small">
+            © 2026 Job Portal. All rights reserved.
+        </p>
+    </div>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 

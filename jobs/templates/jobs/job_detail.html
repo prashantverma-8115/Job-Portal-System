@@ -3,22 +3,270 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ job.title }} | Job Portal</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
+    <title>{{ job.title }} | JobPortal</title>
 
-<nav class="navbar navbar-dark bg-dark">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f3f7fd;
+            color: #172b4d;
+        }
+
+        .navbar {
+            background: white;
+            padding: 16px 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .navbar-brand {
+            color: #1455c0 !important;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .nav-link {
+            color: #40516c !important;
+            font-weight: 600;
+        }
+
+        .btn-main {
+            background: #1455c0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .btn-main:hover {
+            background: #0d4098;
+            color: white;
+        }
+
+        .page-heading {
+            font-size: 28px;
+            font-weight: 800;
+            color: #172b4d;
+        }
+
+        .job-header {
+            background: white;
+            border: 1px solid #e5ecf5;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(20,65,130,0.05);
+        }
+
+        .company-icon {
+            width: 65px;
+            height: 65px;
+            background: #eaf2ff;
+            color: #1455c0;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .job-title {
+            font-size: 27px;
+            font-weight: 800;
+            color: #172b4d;
+        }
+
+        .company-name {
+            color: #1455c0;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .job-badge {
+            display: inline-block;
+            background: #edf4ff;
+            color: #1455c0;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .detail-card {
+            background: white;
+            border: 1px solid #e5ecf5;
+            border-radius: 15px;
+            padding: 28px;
+            box-shadow: 0 8px 25px rgba(20,65,130,0.04);
+        }
+
+        .section-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: #172b4d;
+            margin-bottom: 15px;
+        }
+
+        .description-text {
+            color: #5e6e85;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .salary-box {
+            background: #f0faf4;
+            border: 1px solid #d7f0e0;
+            border-radius: 10px;
+            padding: 17px;
+        }
+
+        .salary-value {
+            color: #16834a;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .apply-card {
+            background: white;
+            border: 1px solid #e5ecf5;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(20,65,130,0.04);
+        }
+
+        .btn-apply {
+            background: #1455c0;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 13px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .btn-apply:hover {
+            background: #0d4098;
+            color: white;
+        }
+
+        .btn-applied {
+            background: #16834a;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 13px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .btn-outline-main {
+            border: 1px solid #1455c0;
+            color: #1455c0;
+            background: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline-main:hover {
+            background: #1455c0;
+            color: white;
+        }
+
+        .footer {
+            background: #102b55;
+            color: #dce7f7;
+            padding: 25px 0;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .job-header {
+                padding: 22px;
+            }
+
+            .job-title {
+                font-size: 22px;
+            }
+
+            .detail-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
     <div class="container">
-        <a class="navbar-brand" href="{% url 'job_list' %}">Job Portal</a>
-        <div>
-            {% if user.is_authenticated %}
-                <span class="text-white me-3">{{ user.username }}</span>
-                <a href="{% url 'logout' %}" class="btn btn-outline-light btn-sm">Logout</a>
-            {% else %}
-                <a href="{% url 'login' %}" class="btn btn-outline-light btn-sm">Login</a>
-                <a href="{% url 'register' %}" class="btn btn-primary btn-sm">Register</a>
-            {% endif %}
+
+        <a class="navbar-brand" href="{% url 'job_list' %}">
+            JobPortal.
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'job_list' %}">
+                        Browse Jobs
+                    </a>
+                </li>
+
+                {% if user.is_authenticated %}
+
+                    <li class="nav-item">
+                        <span class="nav-link">
+                            Hi, {{ user.username }}
+                        </span>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="{% url 'logout' %}" class="btn btn-main btn-sm">
+                            Logout
+                        </a>
+                    </li>
+
+                {% else %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login' %}">
+                            Login
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="{% url 'register' %}" class="btn btn-main btn-sm">
+                            Register
+                        </a>
+                    </li>
+
+                {% endif %}
+
+            </ul>
+
         </div>
     </div>
 </nav>
@@ -27,76 +275,188 @@
 
     {% if messages %}
         {% for message in messages %}
-            <div class="alert alert-{{ message.tags|default:'info' }}">
+            <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show">
                 {{ message }}
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Close"></button>
             </div>
         {% endfor %}
     {% endif %}
 
-    <div class="card shadow-sm">
-        <div class="card-body p-4">
+    <div class="mb-4">
+        <a href="{% url 'job_list' %}" class="btn-outline-main">
+            ← Back to Jobs
+        </a>
+    </div>
 
-            <h2 class="mb-2">{{ job.title }}</h2>
-            <h5 class="text-primary">{{ job.company }}</h5>
+    <div class="job-header mb-4">
 
-            <p class="text-muted">
-                {{ job.location }} |
-                {{ job.job_type }}
-            </p>
+        <div class="d-flex align-items-center gap-3 mb-4">
 
-            {% if job.salary %}
-                <p><strong>Salary:</strong> {{ job.salary }}</p>
-            {% endif %}
+            <div class="company-icon">
+                {{ job.company|first|upper }}
+            </div>
 
-            <hr>
+            <div>
+                <h1 class="job-title mb-2">
+                    {{ job.title }}
+                </h1>
 
-            <h5>Job Description</h5>
-            <p>{{ job.description|linebreaksbr }}</p>
-
-            <h5 class="mt-4">Requirements</h5>
-            <p>{{ job.requirements|linebreaksbr }}</p>
-
-            <hr>
-
-            {% if not user.is_authenticated %}
-                <p>Please login with your candidate account to apply.</p>
-                <a href="{% url 'login' %}" class="btn btn-primary">Login to Apply</a>
-
-            {% elif profile and profile.role == 'candidate' %}
-
-                {% if has_applied %}
-                    <button class="btn btn-success" disabled>
-                        Already Applied
-                    </button>
-                    <a href="{% url 'my_applications' %}" class="btn btn-outline-primary">
-                        My Applications
-                    </a>
-                {% else %}
-                    <form method="post">
-                        {% csrf_token %}
-                        <button type="submit" class="btn btn-primary">
-                            Apply Now
-                        </button>
-                    </form>
-                {% endif %}
-
-            {% elif profile and profile.role == 'recruiter' %}
-                <p class="text-muted">
-                    Recruiter accounts cannot apply for jobs.
-                </p>
-            {% else %}
-                <p class="text-muted">
-                    Your account profile is not configured. Please contact the administrator.
-                </p>
-            {% endif %}
-
-            <a href="{% url 'job_list' %}" class="btn btn-outline-secondary mt-3">
-                Back to Jobs
-            </a>
+                <div class="company-name">
+                    {{ job.company }}
+                </div>
+            </div>
 
         </div>
+
+        <div class="d-flex flex-wrap gap-2">
+
+            <span class="job-badge">
+                Location: {{ job.location }}
+            </span>
+
+            <span class="job-badge">
+                {{ job.job_type }}
+            </span>
+
+        </div>
+
     </div>
+
+    <div class="row g-4">
+
+        <div class="col-lg-8">
+
+            <div class="detail-card mb-4">
+
+                <h4 class="section-title">
+                    Job Description
+                </h4>
+
+                <p class="description-text mb-0">
+                    {{ job.description|linebreaksbr }}
+                </p>
+
+                <hr class="my-4">
+
+                <h4 class="section-title">
+                    Requirements
+                </h4>
+
+                <p class="description-text mb-0">
+                    {{ job.requirements|linebreaksbr }}
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="apply-card">
+
+                <h4 class="section-title">
+                    Job Overview
+                </h4>
+
+                <div class="salary-box mb-4">
+
+                    <small class="text-secondary">
+                        Offered Salary
+                    </small>
+
+                    <div class="salary-value">
+                        {{ job.salary|default:"Not specified" }}
+                    </div>
+
+                </div>
+
+                <p class="text-secondary small mb-2">
+                    <strong>Company:</strong> {{ job.company }}
+                </p>
+
+                <p class="text-secondary small mb-2">
+                    <strong>Location:</strong> {{ job.location }}
+                </p>
+
+                <p class="text-secondary small mb-4">
+                    <strong>Job Type:</strong> {{ job.job_type }}
+                </p>
+
+                <hr>
+
+                <h5 class="section-title">
+                    Apply for this Job
+                </h5>
+
+                {% if not user.is_authenticated %}
+
+                    <p class="text-secondary small">
+                        Login with your candidate account to apply for this opportunity.
+                    </p>
+
+                    <a href="{% url 'login' %}" class="btn btn-apply text-decoration-none d-block text-center">
+                        Login to Apply
+                    </a>
+
+                {% elif profile and profile.role == 'candidate' %}
+
+                    {% if has_applied %}
+
+                        <button class="btn-applied" disabled>
+                            ✓ Already Applied
+                        </button>
+
+                        <a href="{% url 'my_applications' %}" class="btn-outline-main w-100 text-center mt-3">
+                            My Applications
+                        </a>
+
+                    {% else %}
+
+                        <form method="post">
+                            {% csrf_token %}
+
+                            <button type="submit" class="btn-apply">
+                                Apply Now
+                            </button>
+                        </form>
+
+                    {% endif %}
+
+                {% elif profile and profile.role == 'recruiter' %}
+
+                    <div class="alert alert-info small">
+                        Recruiter accounts cannot apply for jobs.
+                    </div>
+
+                {% else %}
+
+                    <div class="alert alert-warning small">
+                        Your account profile is not configured. Please contact the administrator.
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
+
+<footer class="footer">
+    <div class="container">
+        <p class="fw-bold mb-1">JobPortal.</p>
+        <small>Find opportunities. Build your future.</small>
+        <p class="small mb-0 mt-2">
+            © 2026 Job Portal. All rights reserved.
+        </p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

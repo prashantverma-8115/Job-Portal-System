@@ -5,6 +5,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db import IntegrityError
+from django.db.models import Q
 
 from .forms import RegisterForm, JobForm
 from .models import Job, UserProfile, JobApplication
@@ -12,36 +13,33 @@ from .models import Job, UserProfile, JobApplication
 
 # Show all active jobs and search/filter jobs
 def job_list(request):
-    jobs = Job.objects.filter(
-        is_active=True
-    ).order_by('-created_at')
+
+    jobs = Job.objects.filter(is_active=True).order_by('-created_at')
 
     keyword = request.GET.get('q', '').strip()
-
-    if keyword:
-        jobs = jobs.filter(
-            title__icontains=keyword
-        ) | jobs.filter(
-            company__icontains=keyword
-        ) | jobs.filter(
-            location__icontains=keyword
-        )
-
     job_type = request.GET.get('job_type', '').strip()
 
+    # Search jobs by keyword
+    if keyword:
+        jobs = jobs.filter(
+            Q(title__icontains=keyword) |
+            Q(company__icontains=keyword) |
+            Q(location__icontains=keyword) |
+            Q(description__icontains=keyword) |
+            Q(requirements__icontains=keyword)
+        )
+
+    # Filter jobs by job type
     if job_type:
         jobs = jobs.filter(job_type__iexact=job_type)
 
-    return render(
-        request,
-        'jobs/job_list.html',
-        {
-            'jobs': jobs,
-            'keyword': keyword,
-            'selected_job_type': job_type,
-        }
-    )
+    context = {
+        'jobs': jobs,
+        'keyword': keyword,
+        'selected_job_type': job_type,
+    }
 
+    return render(request, 'jobs/job_list.html', context)
 
 # Job details and candidate job application
 @login_required
