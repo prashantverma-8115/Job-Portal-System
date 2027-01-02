@@ -1,132 +1,74 @@
-# Job Portal System
+# PRASHANT VERMA
 
-A web-based Job Portal System developed using Python and Django. This platform connects job seekers with recruiters and makes the job application process easier.
+**Python Developer | Django Developer (Fresher)**
 
-## Project Overview
+**Location:** Noida, Uttar Pradesh  
+**Email:** prshantverma8115@gmail.com  
+**Mobile:** 8115394885  
+**GitHub:** https://github.com/prashantverma-8115
 
-The Job Portal System allows candidates to search and apply for jobs, while recruiters can post job openings, manage applications, and update application statuses.
+## CAREER OBJECTIVE
 
-## Features
+Motivated Python Developer fresher with knowledge of Python, Django, SQL and MySQL. Interested in developing web applications and solving programming problems. Seeking an opportunity to apply my technical skills, gain practical experience and contribute to an organization's growth.
 
-### Candidate Features
-- User Registration and Login
-- Browse Available Jobs
-- Search Jobs
-- View Job Details
-- Apply for Jobs
-- Track Application Status
-- View My Applications
+## TECHNICAL SKILLS
 
-### Recruiter Features
-- Recruiter Registration and Login
-- Recruiter Dashboard
-- Post New Jobs
-- Manage Posted Jobs
-- View Candidate Applications
-- Update Application Status (Pending, Accepted, Rejected)
-
-## Technologies Used
-
-- **Backend:** Python, Django
+- **Programming Language:** Python
+- **Framework:** Django
+- **Database:** MySQL, SQL
 - **Frontend:** HTML, CSS, Bootstrap
-- **Database:** MySQL
-- **Tools:** VS Code, Git, GitHub
+- **Tools:** VS Code, MySQL Workbench, Git, GitHub
+- **Concepts:** OOPs, Django ORM, CRUD Operations, MVC/MTV Architecture
 
-## Project Structure
+## PROJECT
 
-```text
-Job-Portal-System/
-│
-├── config/
-│   ├── settings.py
-│   ├── urls.py
-│   ├── asgi.py
-│   └── wsgi.py
-│
-├── jobs/
-│   ├── migrations/
-│   ├── templates/
-│   │   └── jobs/
-│   ├── admin.py
-│   ├── forms.py
-│   ├── models.py
-│   ├── urls.py
-│   └── views.py
-│
-├── manage.py
-├── requirements.txt
-├── README.md
-└── .gitignore
-```
+### Job Portal System
 
-## Installation and Setup
+**Technologies:** Python, Django, MySQL, HTML, CSS, Bootstrap
 
-### 1. Clone the Repository
+**Project Description:**
 
-```bash
-git clone https://github.com/prashantverma-8115/Job-Portal-System.git
-cd Job-Portal-System
-```
+Developed a Job Portal web application that allows candidates to search and apply for jobs, while recruiters can post jobs and manage candidate applications.
 
-### 2. Create a Virtual Environment
+**Key Features:**
 
-```bash
-python -m venv venv
-```
+- Implemented Candidate and Recruiter registration and login functionality.
+- Developed job listing and job detail pages.
+- Added job search and job type filtering functionality.
+- Implemented candidate job application functionality.
+- Created a My Applications section for candidates.
+- Developed a Recruiter Dashboard.
+- Implemented job posting functionality for recruiters.
+- Added recruiter applicant management.
+- Implemented application acceptance and rejection functionality.
+- Used Django ORM and MySQL for database operations.
+- Implemented role-based access for candidates and recruiters.
 
-### 3. Activate Virtual Environment
+**Technologies and Concepts Used:**
 
-Windows PowerShell:
+- Python for backend programming.
+- Django Framework for web application development.
+- Django Models, Views and Templates (MVT Architecture).
+- MySQL for storing application data.
+- Django ORM for database queries.
+- HTML, CSS and Bootstrap for frontend design.
+- Django Authentication for user registration and login.
+- Git and GitHub for version control and project hosting.
 
-```powershell
-venv\Scripts\Activate
-```
+**How to Run the Project:**
 
-### 4. Install Dependencies
+1. Clone the project from GitHub.
+2. Create and activate a Python virtual environment.
+3. Install the required packages using `pip install -r requirements.txt`.
+4. Configure the MySQL database and `.env` file.
+5. Run database migrations using `python manage.py migrate`.
+6. Start the Django development server using `python manage.py runserver`.
+7. Open `http://127.0.0.1:8000/` in the browser.
 
-```bash
-pip install -r requirements.txt
-```
+**GitHub:** https://github.com/prashantverma-8115/Job-Portal-System
 
-### 5. Configure Environment Variables
+## EDUCATION
 
-Create a `.env` file in the project root directory and configure your Django secret key and MySQL database credentials.
-
-Do not upload the `.env` file to GitHub.
-
-### 6. Run Database Migrations
-
-```bash
-python manage.py makemigrations
-python manage.py migrate
-```
-
-### 7. Start the Development Server
-
-```bash
-python manage.py runserver
-```
-
-Open your browser:
-
-`http://127.0.0.1:8000/`
-
-## Database
-
-This project uses MySQL as its database. Django ORM is used to interact with the database and manage application data.
-
-## Learning Outcomes
-
-Through this project, I practiced:
-
-- Django MVT Architecture
-- Python Programming
-- Django Models, Views and Templates
-- CRUD Operations
-- User Authentication
-- Role-Based Access
-- MySQL Database Integration
-- Git and GitHub
-
-**Prashant Verma**
-GitHub: [prashantverma-8115](https://github.com/prashantverma-8115)
+**Bachelor of Technology (B.Tech)**  
+Shri Ramswaroop Memorial University, Lucknow  
+**Passing Year:** 2025
